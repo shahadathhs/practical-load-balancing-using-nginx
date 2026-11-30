@@ -12,7 +12,7 @@
 #   conf.d/biryani.conf    the active step — `make step s=steps/03-weight.conf`
 #   compose.override.yaml  slow-backend experiments — `make slow api=api1 ms=2000`
 x-backend: &backend
-  image: node:22-alpine
+  image: node:26-alpine
   command: node /app/server.js
   volumes:
     - ./api:/app:ro
