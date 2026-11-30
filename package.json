@@ -1,0 +1,21 @@
+{
+  "name": "practical-load-balancing-using-nginx",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hands-on Nginx load-balancing lab — three backends and one load balancer via Docker Compose, with switchable step configs: round robin, weights, least_conn, sticky hash, failover, rate limiting",
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "lint": "oxlint . && prettier --check .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.3.0",
+    "oxlint": "^1.94.0",
+    "prettier": "^3.10.1"
+  }
+}

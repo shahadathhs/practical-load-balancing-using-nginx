@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Quality (oxlint + prettier + config validation)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10.0.0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Validate compose.yaml
+        run: docker compose config -q
+
+      # every step config must be loadable nginx — the type-check of this repo
+      - name: Validate every step config (nginx -t)
+        run: |
+          for f in steps/*.conf; do
+            tmp="$(mktemp -d)"
+            cp "$f" "$tmp/biryani.conf"
+            docker run --rm \
+              --add-host api1:127.0.0.1 --add-host api2:127.0.0.1 --add-host api3:127.0.0.1 \
+              -v "$tmp:/etc/nginx/conf.d:ro" \
+              nginx:1.27-alpine nginx -t >/dev/null || { echo "invalid: $f"; exit 1; }
+          done
+          echo "all step configs valid"
+
+  smoke:
+    name: Smoke (stack up, requests 200 through the LB)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Start the lab stack
+        run: make up
+
+      - name: Wait for the load balancer
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://localhost:8080 && break || sleep 1
+          done
+          curl -sf -o /dev/null http://localhost:8080
+
+      - name: Ten requests through the balancer — all 200
+        run: |
+          codes="$(seq 1 10 | xargs -P 5 -I{} curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8080)"
+          echo "$codes"
+          [ "$(echo "$codes" | sort -u)" = "200" ]
+
+      - name: Stop the stack
+        if: always()
+        run: docker compose down

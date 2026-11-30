@@ -1,0 +1,20 @@
+# ── Node ──
+node_modules/
+.pnpm-store/
+
+# ── Env / secrets ──
+.env
+.env.local
+
+# ── Editor ──
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# ── Husky runtime ──
+.husky/_
+
+# ── Lab runtime state (generated, never committed) ──
+conf.d/biryani.conf
+compose.override.yaml

@@ -1,0 +1,45 @@
+# The entire lab: three identical backends behind one Nginx load balancer.
+#
+#   api1–api3 — plain Node backends (api/server.js, identity via the NAME
+#               env var). No ports published: from outside your machine
+#               only the load balancer exists — like a real deployment,
+#               where backends live on a private network only the LB can
+#               reach (docker's compose network plays that part here).
+#   lb        — nginx:1.27-alpine. localhost:8080 → nginx :80, config
+#               bind-mounted live from ./conf.d.
+#
+# Two files are generated at runtime and never committed (gitignored):
+#   conf.d/biryani.conf    the active step — `make step s=steps/03-weight.conf`
+#   compose.override.yaml  slow-backend experiments — `make slow api=api1 ms=2000`
+x-backend: &backend
+  image: node:22-alpine
+  command: node /app/server.js
+  volumes:
+    - ./api:/app:ro
+
+services:
+  api1:
+    <<: *backend
+    environment:
+      NAME: api1
+
+  api2:
+    <<: *backend
+    environment:
+      NAME: api2
+
+  api3:
+    <<: *backend
+    environment:
+      NAME: api3
+
+  lb:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./conf.d:/etc/nginx/conf.d:ro
+    depends_on:
+      - api1
+      - api2
+      - api3

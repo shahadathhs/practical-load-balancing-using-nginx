@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "eslint/no-console": ["warn", { "allow": ["warn", "error", "info", "group", "groupEnd"] }],
+    "eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+    "eslint/no-unused-expressions": "error"
+  },
+  "ignorePatterns": ["node_modules", "pnpm-lock.yaml"]
+}
