@@ -38,13 +38,14 @@ jobs:
       # every step config must be loadable nginx — the type-check of this repo
       - name: Validate every step config (nginx -t)
         run: |
+          image="$(grep -oE 'nginx:[0-9.]+-alpine' compose.yaml | head -1)"
           for f in steps/*.conf; do
             tmp="$(mktemp -d)"
             cp "$f" "$tmp/biryani.conf"
             docker run --rm \
               --add-host api1:127.0.0.1 --add-host api2:127.0.0.1 --add-host api3:127.0.0.1 \
               -v "$tmp:/etc/nginx/conf.d:ro" \
-              nginx:1.27-alpine nginx -t >/dev/null || { echo "invalid: $f"; exit 1; }
+              "$image" nginx -t >/dev/null || { echo "invalid: $f"; exit 1; }
           done
           echo "all step configs valid"
 

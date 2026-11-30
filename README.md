@@ -10,7 +10,7 @@ timeouts, rate limiting — live, in Docker Compose, under your own curls.
 
 [![CI](https://github.com/shahadathhs/practical-load-balancing-using-nginx/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shahadathhs/practical-load-balancing-using-nginx/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![nginx](https://img.shields.io/badge/nginx-1.27-009639?logo=nginx)](https://nginx.org)
+[![nginx](https://img.shields.io/badge/nginx-1.31-009639?logo=nginx)](https://nginx.org)
 [![Code Style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](prettier.config.mjs)
 
 [Quick start](#-quick-start) · [Step gallery](#-step-gallery) ·
@@ -80,7 +80,7 @@ time (seq 1 30 | xargs -P 4 -I{} curl -s localhost:8080 | cut -d' ' -f1 | sort |
 
 Requirements: **Docker** and **curl**. Node/pnpm are only needed for the
 repo's own lint/format tooling — the backends run inside
-`node:22-alpine` containers. `make setup` is OS-aware (macOS auto-installs,
+`node:26-alpine` containers. `make setup` is OS-aware (macOS auto-installs,
 Linux prints exact commands, Windows → WSL2).
 
 ## 🧪 Step gallery

@@ -7,7 +7,7 @@
 #   git, make, curl, docker (with a running daemon), node (≥ 20), pnpm
 #
 # Node is only needed for the workspace tooling (lint/format) — the
-# backends themselves run inside node:22-alpine containers.
+# backends themselves run inside node:26-alpine containers.
 #
 # OS behavior (detected via uname):
 #   macOS   — auto-installs node via brew, pnpm via corepack

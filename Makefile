@@ -7,6 +7,10 @@
 
 .DEFAULT_GOAL := help
 
+# nginx image for config validation — read from compose.yaml so it can
+# never drift from the image the lab actually runs (dependabot bumps it).
+NGINX_IMAGE := $(shell grep -oE 'nginx:[0-9.]+-alpine' compose.yaml | head -1)
+
 .PHONY: help setup install up down ps stop start slow normal recreate step reset logs lint format format-check validate-confs check version
 
 help: ## Show this help
@@ -80,7 +84,7 @@ validate-confs: ## Validate every step config with nginx -t (needs Docker)
 	  docker run --rm \
 	    --add-host api1:127.0.0.1 --add-host api2:127.0.0.1 --add-host api3:127.0.0.1 \
 	    -v "$$tmp":/etc/nginx/conf.d:ro \
-	    nginx:1.27-alpine nginx -t >/dev/null 2>&1 \
+	    $(NGINX_IMAGE) nginx -t >/dev/null 2>&1 \
 	    || { echo "  ✗ invalid: $$f"; rm -rf "$$tmp"; exit 1; }; \
 	  rm -rf "$$tmp"; echo "  ✓ $$f"; \
 	done

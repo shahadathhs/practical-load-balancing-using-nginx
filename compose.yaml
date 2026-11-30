@@ -11,6 +11,10 @@
 # Two files are generated at runtime and never committed (gitignored):
 #   conf.d/biryani.conf    the active step — `make step s=steps/03-weight.conf`
 #   compose.override.yaml  slow-backend experiments — `make slow api=api1 ms=2000`
+#
+# The image tags below are the single source of truth: `make
+# validate-confs` and CI read the nginx tag from this file, so dependabot
+# bumps can never drift from what validation actually checks.
 x-backend: &backend
   image: node:26-alpine
   command: node /app/server.js

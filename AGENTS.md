@@ -40,7 +40,7 @@ make check                              # lint + validate all step configs
   numbered in teaching order; step headers explain the directive, the probe
   commands, and the expected outcome.
 - `api/server.js` stays **dependency-free plain Node** — backends run in
-  `node:22-alpine` with no npm install. Configuration via env (`NAME`,
+  `node:26-alpine` with no npm install. Configuration via env (`NAME`,
   `DELAY_MS`), never by copying the file three times.
 - Backends have **no published ports** — only `lb` exposes `:8080`. Never
   publish backend ports; the private network is the point of the lab.
