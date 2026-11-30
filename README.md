@@ -162,18 +162,20 @@ practical-load-balancing-using-nginx/
 ├── steps/            # the lab: 8 self-contained nginx configs, numbered
 ├── scripts/          # step.sh (switch+reload) · slow.sh (delay) · setup.sh
 ├── compose.yaml      # api1–api3 (no published ports) + lb (:8080)
-├── docs/             # BASICS · LAB (walkthrough) · TROUBLESHOOTING · PRODUCTION
+├── docs/             # BASICS · LAB · SYSTEM-DESIGN · NETWORKING · TROUBLESHOOTING · PRODUCTION
 └── .github/          # CI: lint + nginx -t on every config + live stack smoke
 ```
 
 ## 📚 Docs
 
-| Doc                                                | Contents                                        |
-| -------------------------------------------------- | ----------------------------------------------- |
-| [docs/LAB.md](docs/LAB.md)                         | the full walkthrough — every step, real output  |
-| [docs/BASICS.md](docs/BASICS.md)                   | L4 vs L7, the algorithms, health checks, tokens |
-| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | symptom → cause → fix                           |
-| [docs/PRODUCTION.md](docs/PRODUCTION.md)           | what changes between this lab and real traffic  |
+| Doc                                                | Contents                                         |
+| -------------------------------------------------- | ------------------------------------------------ |
+| [docs/LAB.md](docs/LAB.md)                         | the full walkthrough — every step, real output   |
+| [docs/BASICS.md](docs/BASICS.md)                   | LB anatomy, L4 vs L7, algorithms, health, tokens |
+| [docs/SYSTEM-DESIGN.md](docs/SYSTEM-DESIGN.md)     | NFRs, estimation, latency/throughput, the nines  |
+| [docs/NETWORKING.md](docs/NETWORKING.md)           | TCP/UDP, HTTP/1.1→3, push, gateway vs LB         |
+| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | symptom → cause → fix                            |
+| [docs/PRODUCTION.md](docs/PRODUCTION.md)           | what changes between this lab and real traffic   |
 
 ## 🏆 Challenges
 

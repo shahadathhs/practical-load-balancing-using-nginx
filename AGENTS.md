@@ -15,7 +15,7 @@ practical-load-balancing-using-nginx/
 ├── steps/            # the lab as self-contained .conf files, numbered 01–08
 ├── scripts/          # step.sh (switch+reload), slow.sh (delay), setup.sh
 ├── compose.yaml      # api1–api3 (no published ports) + lb (:8080)
-├── docs/             # BASICS (theory), LAB (walkthrough), TROUBLESHOOTING, PRODUCTION
+├── docs/             # BASICS, LAB, SYSTEM-DESIGN, NETWORKING, TROUBLESHOOTING, PRODUCTION
 └── .github/          # CI: lint + config validation + live stack smoke test
 ```
 

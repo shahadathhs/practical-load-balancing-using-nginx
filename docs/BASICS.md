@@ -21,6 +21,23 @@ and the three backends live on Docker's private compose network — no
 published ports, unreachable from outside, exactly like a real private
 backend fleet.
 
+## Anatomy of a load balancer
+
+Every load balancer — nginx, HAProxy, a cloud ELB — is the same four or
+five parts. Learning to see them makes any balancer's config readable:
+
+| Component                      | Job                                   | In this lab                                     |
+| ------------------------------ | ------------------------------------- | ----------------------------------------------- |
+| **Listener**                   | the door: address + port to accept on | `listen 80` (published as `localhost:8080`)     |
+| **Pool** (upstream group)      | the set of backends to serve from     | `upstream biryani { server api1:3000; … }`      |
+| **Scheduler**                  | which pool member gets each request   | `least_conn`, `weight=3`, `hash $cookie_sid …`  |
+| **Health checker**             | who is (still) fit to receive traffic | passive: `max_fails` / `fail_timeout` + retries |
+| **Session persistence** (opt.) | remember which client goes where      | `hash $cookie_sid consistent` (step 05)         |
+
+The health checker is where products diverge: open-source nginx ships the
+passive kind only (see below); nginx Plus, HAProxy and cloud balancers add
+an active one that polls a health endpoint.
+
 ## L4 vs L7 — where the balancing decision happens
 
 - **L4 (transport)** balances by connection: source/destination IP and
@@ -57,6 +74,33 @@ Two properties worth internalizing:
   3/1/0 split is perfectly normal. `consistent` (ketama) is about
   _stability_: add or remove a server and only ~1/N of keys move, instead
   of nearly all of them re-hashing.
+
+## Stateless backends, and where the state goes
+
+A **stateless** service keeps nothing between requests: any request can go
+to any instance, and any instance can vanish without a customer noticing.
+That single property is what makes the rest of this lab cheap:
+
+- **failover** — step 06 works because there is nothing on api2 to lose
+  when you `make stop s=api2`
+- **scale-out** — the `api4` challenge is one compose service, because no
+  instance is special
+- **rolling deploys** — instances can be replaced one at a time
+
+The state doesn't disappear; it moves:
+
+| Where the state lives            | The lab's example                                   | Trade-off                             |
+| -------------------------------- | --------------------------------------------------- | ------------------------------------- |
+| with the **client** (cookies)    | step 05 routes on `sid` — backend never stores it   | only works for small, non-secret data |
+| in a **shared store** (db/redis) | outside the lab, the usual answer                   | another system to run and lose        |
+| **pinned to one backend**        | sticky sessions without the cookie-hash indirection | restarts hurt, spread is uneven       |
+
+Hash-based stickiness (step 05) is the tempting middle path — and its
+uneven 3/1/0 split and remapping behavior are exactly the price. The
+lab's `api/server.js` is honest about its one piece of state: the
+`handled` counter. It's local, for teaching, and resets when the container
+recreates — a small live reminder that per-instance state is the thing
+scaling erases.
 
 ## Workers and shared state
 
