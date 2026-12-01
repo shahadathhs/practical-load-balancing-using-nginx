@@ -206,6 +206,9 @@ live stack on every push.
   step in this lab
 - [Docker](https://www.docker.com/) — the whole lab is one
   `docker compose up`
+- [SystemFlow](https://systemflow.dev/) — system design in Bangla through
+  real-world case studies: scalability, load balancing, caching, sharding,
+  message queues, and distributed systems
 
 ## 📄 License
 
