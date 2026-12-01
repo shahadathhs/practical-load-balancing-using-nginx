@@ -8,6 +8,8 @@ Three backends. One Nginx. Eight configs you hot-swap while it runs —
 round robin, weights, least connections, sticky sessions, failover,
 timeouts, rate limiting — live, in Docker Compose, under your own curls.
 
+📚 **[Practical Load Balancing with Nginx: A Lab You Can Watch Work](https://medium.com/@shahadathhs/practical-load-balancing-with-nginx-a-lab-you-can-watch-work-07aad228c520)**: the Medium article written from this lab
+
 [![CI](https://github.com/shahadathhs/practical-load-balancing-using-nginx/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shahadathhs/practical-load-balancing-using-nginx/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![nginx](https://img.shields.io/badge/nginx-1.31-009639?logo=nginx)](https://nginx.org)
@@ -15,7 +17,8 @@ timeouts, rate limiting — live, in Docker Compose, under your own curls.
 
 [Quick start](#-quick-start) · [Step gallery](#-step-gallery) ·
 [Walkthrough](docs/LAB.md) · [Concepts](docs/BASICS.md) ·
-[Troubleshooting](docs/TROUBLESHOOTING.md)
+[Troubleshooting](docs/TROUBLESHOOTING.md) ·
+[Article](https://medium.com/@shahadathhs/practical-load-balancing-with-nginx-a-lab-you-can-watch-work-07aad228c520)
 
 </div>
 
@@ -163,6 +166,7 @@ practical-load-balancing-using-nginx/
 ├── scripts/          # step.sh (switch+reload) · slow.sh (delay) · setup.sh
 ├── compose.yaml      # api1–api3 (no published ports) + lb (:8080)
 ├── docs/             # BASICS · LAB · SYSTEM-DESIGN · NETWORKING · TROUBLESHOOTING · PRODUCTION
+├── blog/             # the Medium article kit: draft.md + generate-images.mjs (sketch PNGs)
 └── .github/          # CI: lint + nginx -t on every config + live stack smoke
 ```
 

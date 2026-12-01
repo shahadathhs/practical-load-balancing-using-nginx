@@ -16,6 +16,7 @@ practical-load-balancing-using-nginx/
 ├── scripts/          # step.sh (switch+reload), slow.sh (delay), setup.sh
 ├── compose.yaml      # api1–api3 (no published ports) + lb (:8080)
 ├── docs/             # BASICS, LAB, SYSTEM-DESIGN, NETWORKING, TROUBLESHOOTING, PRODUCTION
+├── blog/             # the Medium article kit (draft.md, generate-images.mjs, images/)
 └── .github/          # CI: lint + config validation + live stack smoke test
 ```
 
@@ -55,7 +56,8 @@ make check                              # lint + validate all step configs
 - Git hooks (husky): pre-commit runs lint-staged (oxlint --fix + prettier on
   staged files); commit-msg runs commitlint. Conventional commit style is
   **enforced** (`feat:`, `fix:`, `chore:`, `docs:` …).
-- Docs live in `docs/`, not the repo root.
+- Docs live in `docs/`, not the repo root. The one exception is `blog/`: it
+  is the Medium article kit (draft + image generator), not repo documentation.
 - Never commit unless explicitly asked.
 
 ## Quality policy
