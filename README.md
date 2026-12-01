@@ -208,7 +208,8 @@ live stack on every push.
   `docker compose up`
 - [SystemFlow](https://systemflow.dev/) — system design in Bangla through
   real-world case studies: scalability, load balancing, caching, sharding,
-  message queues, and distributed systems
+  message queues, and distributed systems; the course's third module
+  (load balancing) is the foundation this lab is built on
 
 ## 📄 License
 
